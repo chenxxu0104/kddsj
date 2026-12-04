@@ -414,7 +414,7 @@
   }
   .panel-overlay.open{display:flex}
   .panel-overlay-box{
-    width:min(860px,96vw);margin:auto;background:#FFFFFF;
+    flex:none;width:min(860px,96vw);margin:auto;background:#FFFFFF;
     border:1px solid rgba(18,89,217,.35);border-radius:16px;
     box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;
   }
@@ -792,6 +792,8 @@
             <h4>六、时机：合适的卡尽早锁定</h4>
             <p>活动类套餐上下架很快，还没选好卡的建议早点看；看到符合自己需求、条款也清楚的，合适就先锁定，犹豫一阵可能就搜不到了。</p>
             <p class="news-note">以上为办卡通用提示，不构成套餐推荐；具体资费、合约期限、首充规则与发货方式，均以运营商官方页面及协议为准。</p>
+          </div>
+        </div>
         <div class="news-item" data-news="0">
           <button class="news-title-row">
             <span class="news-tag">行情</span>
@@ -1016,8 +1018,6 @@
           <div class="news-content">
             <p>号码循环使用是行业常态，但也带来前机主关联绑定信息残留的风险。新卡激活后第一时间做<strong>号码焕新</strong>，可规避账号注册障碍、远离陌生骚扰、提升账号绑定成功率。全程线上办理，3-5分钟，无额外费用。</p>
             <p class="news-note">以上基于号卡行业用卡规范与安全操作整理，供用户参考使用。</p>
-          </div>
-        </div>
           </div>
         </div>
       </div>
@@ -1328,23 +1328,29 @@
     }
   });
 
-  /* 资讯卡片点击打开浮层 */
+  /* 资讯卡片点击打开浮层：点哪篇就定位展开哪篇 */
   document.querySelectorAll('.news-card').forEach(function(c){
     c.addEventListener('click',function(){
       var o=document.getElementById('newsOverlay');
       var idx=c.getAttribute('data-news')||'0';
+      var target=null;
       o.querySelectorAll('.news-item').forEach(function(item){
-        item.classList.toggle('open', item.getAttribute('data-news')===idx);
+        var match=item.getAttribute('data-news')===idx;
+        item.classList.toggle('open',match);
+        if(match) target=item;
       });
       o.classList.add('open');document.body.classList.add('no-scroll');
+      if(target){ setTimeout(function(){ target.scrollIntoView({block:'start',behavior:'auto'}); },60); }
     });
   });
 
-  /* 资讯条目展开/收起 */
+  /* 资讯条目手风琴：展开当前篇，其余自动收起 */
   document.querySelectorAll('.news-item').forEach(function(item){
     var row=item.querySelector('.news-title-row');
     if(row) row.addEventListener('click',function(){
-      item.classList.toggle('open');
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.news-item').forEach(function(x){ x.classList.remove('open'); });
+      if(!isOpen) item.classList.add('open');
     });
   });
 
