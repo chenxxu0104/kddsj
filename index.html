@@ -227,6 +227,11 @@
   .bgm-btn svg{width:22px;height:22px}
   .bgm-next-btn{width:38px;height:38px;opacity:.55}
   .bgm-next-btn svg{width:18px;height:18px}
+  .bgm-title{
+    max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:#FFFFFF;border:1px solid var(--card-line);border-radius:20px;
+    padding:7px 12px;font-size:13px;color:var(--ink-2);opacity:.85;
+  }
   .bgm-btn.playing{opacity:1;border-color:var(--brand)}
   .bgm-btn.playing svg{animation:bgmspin 5s linear infinite}
   @keyframes bgmspin{to{transform:rotate(360deg)}}
@@ -440,6 +445,7 @@
     .bgm-btn svg{width:17px;height:17px}
     .bgm-next-btn{width:32px;height:32px}
     .bgm-next-btn svg{width:15px;height:15px}
+    .bgm-title{max-width:110px;font-size:12px;padding:6px 10px}
     .to-top{right:10px;bottom:62px;width:40px;height:40px}
     /* 资讯卡片收紧 */
     .news-card{flex:0 0 100%;padding:14px 14px;gap:10px}
@@ -1043,8 +1049,9 @@
 <button class="to-top" id="toTop" aria-label="返回顶部">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
-<audio id="bgm" preload="none"></audio>
+<audio id="bgm" autoplay preload="auto"></audio>
 <div class="bgm-wrap">
+  <span id="bgmTitle" class="bgm-title">别瞎问别瞎猜</span>
   <button id="bgm-next" class="bgm-btn bgm-next-btn" title="切歌" aria-label="切歌">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
   </button>
@@ -1171,28 +1178,34 @@
     });
   }
 
-  /* ===== 背景音乐（不自动播放，手动点） ===== */
+  /* ===== 背景音乐（进入自动播放；被浏览器拦截则首次点击/触摸后播放） ===== */
   var bgm=document.getElementById('bgm'),
       bgmBtn=document.getElementById('bgm-toggle'),
-      bgmNext=document.getElementById('bgm-next');
+      bgmNext=document.getElementById('bgm-next'),
+      bgmTitle=document.getElementById('bgmTitle');
   var bgmList=[
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PZJQbU4cootoGaxlr1Vc50IynMg',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BP6SbF5QwoHrdmxTIoicq3cKnEv'
+    {name:'别瞎问别瞎猜',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G392bRZqConSzLxLuoXcTTQfnCe'},
+    {name:'慌啥子嘛',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H29Qbhm5loNPPDxuuzSct9B2nWb'},
+    {name:'双向的信任',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C4OBbWDG7owhDgxvJLRc31OmnIc'}
   ];
   var bgmIdx=0;
   function markPlaying(){
     bgmBtn.classList.add('playing');bgmBtn.title='暂停背景音乐';
   }
+  function markPaused(){
+    bgmBtn.classList.remove('playing');bgmBtn.title='播放背景音乐';
+  }
   function playAt(i){
     bgmIdx=(i+bgmList.length)%bgmList.length;
-    bgm.src=bgmList[bgmIdx];
+    bgm.src=bgmList[bgmIdx].url;
+    if(bgmTitle) bgmTitle.textContent=bgmList[bgmIdx].name;
     var p=bgm.play();
     if(p&&p.then) p.then(markPlaying).catch(function(){});
   }
   if(bgm&&bgmBtn){
     bgmBtn.addEventListener('click',function(){
       if(bgm.paused){
-        if(bgmIdx===0&&!bgm.src||bgm.getAttribute('src')===''){
+        if(!bgm.src||bgm.getAttribute('src')===''){
           playAt(0);
         }else{
           var p=bgm.play();
@@ -1200,7 +1213,7 @@
         }
       }else{
         bgm.pause();
-        bgmBtn.classList.remove('playing');bgmBtn.title='播放背景音乐';
+        markPaused();
       }
     });
     if(bgmNext){
@@ -1209,6 +1222,28 @@
       });
     }
     bgm.addEventListener('ended',function(){ playAt(bgmIdx+1); });
+    bgm.addEventListener('play',markPlaying);
+    bgm.addEventListener('pause',markPaused);
+
+    /* 自动播放：进入页面即尝试；若被浏览器静音策略拦截，首次任意交互后补播 */
+    var kickEvents=['click','touchstart','touchend','pointerdown','keydown','scroll'];
+    function kickAutoplay(){
+      if(!bgm.paused) return;
+      if(!bgm.src||bgm.getAttribute('src')===''){ playAt(0); }
+      else{
+        var p=bgm.play();
+        if(p&&p.then) p.then(markPlaying).catch(function(){});
+      }
+    }
+    function bindKick(){ kickEvents.forEach(function(ev){ window.addEventListener(ev,kickAutoplay,{passive:true}); }); }
+    function unbindKick(){ kickEvents.forEach(function(ev){ window.removeEventListener(ev,kickAutoplay); }); }
+    bgm.addEventListener('play',unbindKick);
+
+    playAt(0);
+    window.addEventListener('load',function(){ if(bgm.paused) kickAutoplay(); });
+    setTimeout(kickAutoplay,400);
+    setTimeout(kickAutoplay,1200);
+    bindKick();
   }
 
   /* ===== 返回顶部 ===== */
