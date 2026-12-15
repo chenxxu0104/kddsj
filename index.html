@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网盈科技 · 专注号卡服务通讯</title>
-<meta name="description" content="汇聚35家正规号卡平台，选套餐、下单、查单一站式服务。全国发货，号卡统一由运营商认证与配送。">
+<meta name="description" content="汇聚36家正规号卡平台，选套餐、下单、查单一站式服务。全国发货，号卡统一由运营商认证与配送。">
 <meta property="og:title" content="网盈科技 · 专注号卡服务通讯">
-<meta property="og:description" content="汇聚35家正规号卡平台，选套餐、下单、查单一站式服务。全国发货，号卡统一由运营商认证与配送。">
+<meta property="og:description" content="汇聚36家正规号卡平台，选套餐、下单、查单一站式服务。全国发货，号卡统一由运营商认证与配送。">
 <meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QGOwbKCNCozLqwxw692cNbLsndQ">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231259D9'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
@@ -74,6 +74,21 @@
     display:grid;gap:14px;
     grid-template-columns:repeat(4,1fr);
   }
+  .entry-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+  .entry-search{position:relative;flex:1 1 180px;min-width:150px}
+  .entry-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#9aa7bd}
+  .entry-search input{width:100%;padding:9px 12px 9px 34px;border:1px solid #dbe4f2;border-radius:10px;font-size:13px;background:#f7f9fd;color:var(--ink);outline:none;box-sizing:border-box}
+  .entry-search input:focus{border-color:var(--brand);background:#fff}
+  .entry-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid #dbe4f2;background:#fff;color:var(--ink-2);font-size:12px;font-weight:600;padding:7px 13px;border-radius:16px;cursor:pointer;transition:all .15s}
+  .chip:hover{border-color:rgba(18,89,217,.45);color:var(--brand)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .entry-count{margin-left:auto;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .entry-count b{color:var(--brand);font-weight:700}
+  .entry-empty{display:none;text-align:center;color:var(--ink-2);font-size:13px;padding:28px 0}
+  .entry-empty.show{display:block}
+  .grid-fade{position:sticky;bottom:0;left:0;right:0;height:40px;margin:8px -24px -30px;padding:0 24px;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 88%);transition:opacity .2s}
+  .grid-fade.hide{opacity:0}
   .card{
     position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
     padding:16px 10px 12px;border-radius:var(--radius);
@@ -474,6 +489,9 @@
     .embed-overlay{padding:0}
     .embed-panel{width:100vw;height:100dvh;border-radius:0;border:0}
     .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .entry-toolbar{gap:8px}
+    .entry-search{flex:1 1 100%}
+    .entry-count{margin-left:0}
     .card{padding:12px 8px 10px;gap:3px}
     .card-logo{width:50px;height:50px;border-radius:16px;padding:3px}
     .card-logo.logo-bleed{padding:0;border-radius:16px}
@@ -527,7 +545,7 @@
     <h1 class="sr-only">网盈科技 · 专注号卡服务通讯</h1>
     <img class="brand-logo" width="1000" height="827" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QGOwbKCNCozLqwxw692cNbLsndQ" alt="网盈科技 · 2027 专注通讯号卡行业">
     <img class="mascot-thumb" width="720" height="720" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QBzXbHfNmopt1Yxgterc4c0Lnyk" alt="号卡吉祥物" onerror="this.style.display='none'">
-    <p class="hero-desc">汇聚35家正规号卡平台，选套餐、下单、查单一站式服务。全国发货，号卡统一由运营商认证与配送。</p>
+    <p class="hero-desc">汇聚36家正规号卡平台，选套餐、下单、查单一站式服务。全国发货，号卡统一由运营商认证与配送。</p>
   </header>
 
   <section class="sec" style="padding:30px 0 8px">
@@ -540,6 +558,13 @@
         <button class="nc-arrow nc-prev" id="ncPrev" aria-label="上一组">‹</button>
         <div class="nc-viewport">
           <div class="nc-track" id="ncTrack">
+            <button class="news-card" data-open="news" data-news="15">
+              <span class="nc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M3 21h18"/></svg></span>
+              <div class="nc-body">
+                <h4><span class="nc-tag">资讯</span>12月的运营商，安静得有点过分</h4>
+                <p>往年开门红前指标满天飞，今年网格转盯服务防投诉；渠道取舍、留弹药、定位转向，三种解读…</p>
+              </div>
+            </button>
             <button class="news-card" data-open="news" data-news="14">
               <span class="nc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span>
               <div class="nc-body">
@@ -669,7 +694,7 @@
       <div class="howto">
         <div class="howto-step">
           <span class="n">1</span>
-          <div class="t"><b>点下面「号卡下单入口」</b>在35个平台里挑一个，进去选你想要的套餐</div>
+          <div class="t"><b>点下面「号卡下单入口」</b>在36个平台里挑一个，进去选你想要的套餐</div>
         </div>
         <div class="howto-step">
           <span class="n">2</span>
@@ -687,7 +712,7 @@
         </button>
         <button class="entry-btn" id="openPlatform">
           <span class="eb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-          <span><h3>号卡下单入口</h3><p>35家正规平台 · 任选套餐</p></span>
+          <span><h3>号卡下单入口</h3><p>36家正规平台 · 任选套餐</p></span>
         </button>
         <button class="entry-btn" id="openService">
           <span class="eb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20M6 13h3M6 16h6"/></svg></span>
@@ -713,7 +738,20 @@
             查看重要提示
           </button>
         </div>
-        <div class="grid">
+        <div class="entry-toolbar">
+          <div class="entry-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="entrySearch" type="text" placeholder="搜索平台名称…" autocomplete="off">
+          </div>
+          <div class="entry-chips" id="entryChips">
+            <button class="chip active" data-chip="all">全部</button>
+            <button class="chip" data-chip="hot">推荐</button>
+            <button class="chip" data-chip="dx">电销卡</button>
+            <button class="chip" data-chip="xy">校园卡</button>
+          </div>
+          <span class="entry-count" id="entryCount"></span>
+        </div>
+        <div class="grid" id="entryGrid">
           <a class="card card-hot" href="https://tuolangkj.top/webapp/weixiaodian/index.html?shop=e2d7d75b8e3b516746d50453d5afdcd3" target="_blank" rel="noopener"><span class="hot-badge top">首推</span><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CRcxb8e33ojHjbx5VvdcBHpenHb" alt="卡多多世界（网盈科技）" title="网盈科技"><span class="card-name">卡多多世界</span><span class="card-num">01</span></a>
           <a class="card card-hot" href="https://haoka.kakatx.com/web/#/?token=MjA2NjU0fDE3OTE0NzE1MTU2MzdoYW9rYTY2Ng" target="_blank" rel="noopener"><span class="hot-badge">推荐</span><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ch5wbvZO6oihbhxT7lWczeg9nmd" alt="共创号卡"><span class="card-name">共创号卡</span><span class="card-num">02</span></a>
           <a class="card card-hot" href="https://zy.zhen-yue.cn/shop/77cad8f3af288738" target="_blank" rel="noopener"><span class="hot-badge">推荐</span><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FHe9bw6X5oaueUxwbNucDlRVnQd" alt="172号卡"><span class="card-name">172号卡</span><span class="card-num">03</span></a>
@@ -735,7 +773,7 @@
           <a class="card" href="https://h5.app.yuxuantongxin.com/#/?shop_id=6606&sell_id=6606&t=1791472118" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RNWBbX6s5o2UmxxGWuTc2MwGnrd" alt="号码家园"><span class="card-name">号码家园</span><span class="card-num">19</span></a>
           <a class="card" href="https://svip.yunjuka.cn/index?k=Vzgzc2I2ZUN0YjA9" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CbTebKf9koPPevxtFQ8ch8wZnlg" alt="号卡研究所"><span class="card-name">号卡研究所</span><span class="card-num">20</span></a>
           <a class="card" href="http://55555.wang/index?k=K3EzdlYwNk5wWDQ9" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DfaYbYVsro5yKDxPL88c2Fdonmf" alt="五湖通信"><span class="card-name">五湖通信</span><span class="card-num">21</span></a>
-          <a class="card" href="https://h5.szkytx.cn/haoka/?u=60194984" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P4h1bBQECo9O4exNvdDc3l2rnLc" alt="卡盈号卡"><span class="card-name">卡盈号卡</span><span class="card-num">22</span><span class="card-tag"><i>电销卡<br>白名单</i></span></a>
+          <a class="card" data-cat="dx" href="https://h5.szkytx.cn/haoka/?u=60194984" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P4h1bBQECo9O4exNvdDc3l2rnLc" alt="卡盈号卡"><span class="card-name">卡盈号卡</span><span class="card-num">22</span><span class="card-tag"><i>电销卡<br>白名单</i></span></a>
           <a class="card" href="https://hk.usim.vip/shop#/?promoCode=IUfTWBfu&indexFirstGroup=2" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VwAcbcoQ1oYLvYxe0Archa1Nnkc" alt="爱卡通信"><span class="card-name">爱卡通信</span><span class="card-num">23</span></a>
           <a class="card" href="https://lm3.cn/owhV" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wg27bcqyyobdtRx444BcNraQnJf" alt="卡业联盟"><span class="card-name">卡业联盟</span><span class="card-num">24</span></a>
           <a class="card" href="https://hk.enetpush.com/s/3VgbCxMa" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HGBEbmwsBoZjnix7C6scaFXOnAc" alt="亿网联盟"><span class="card-name">亿网联盟</span><span class="card-num">25</span></a>
@@ -748,8 +786,11 @@
           <a class="card" href="https://hk.euhaoka.cn/index?k=eFZheStSYVFFUVk9" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UQACb67bcoa3TCxYsxBcfVeOnec" alt="易优号卡"><span class="card-name">易优号卡</span><span class="card-num">32</span></a>
           <a class="card" href="https://hk5.kyaowang.cn/s/pHexRyhy" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G2oyb8Rptojge7xJ8JYcXv6znbb" alt="号卡屋"><span class="card-name">号卡屋</span><span class="card-num">33</span></a>
           <a class="card" href="https://bsx.jfys.cn/s/FqZmhkS0" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L95cbGyfVoZzXKxF64FclXfMnug" alt="宝时信"><span class="card-name">宝时信</span><span class="card-num">34</span></a>
-          <a class="card" href="https://meohk.com/h5/index?shop_id=MTAyMzQ4&shua=1" target="_blank" rel="noopener"><img class="card-logo logo-bleed" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RVPUbDFK6ok4SJxDvOIcT3rvn7Y" alt="琦宇校园"><span class="card-name">琦宇校园</span><span class="card-num">35</span></a>
+          <a class="card" data-cat="xy" href="https://meohk.com/h5/index?shop_id=MTAyMzQ4&shua=1" target="_blank" rel="noopener"><img class="card-logo logo-bleed" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RVPUbDFK6ok4SJxDvOIcT3rvn7Y" alt="琦宇校园"><span class="card-name">琦宇校园</span><span class="card-num">35</span></a>
+          <a class="card" href="https://tuimi.top/tm-h5/shop/2132503183762767873" target="_blank" rel="noopener"><img class="card-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DH2mbCZcnoJE7QxL2KIcdu4enUf" alt="推米号卡"><span class="card-name">推米号卡</span><span class="card-num">36</span></a>
         </div>
+        <div class="entry-empty" id="entryEmpty">没有匹配的平台，换个关键词或分类试试</div>
+        <div class="grid-fade" id="gridFade"></div>
     </div>
   </div>
   </div>
@@ -808,6 +849,26 @@
         <button id="newsClose" class="embed-close" aria-label="关闭">×</button>
       </div>
       <div class="panel-body">
+                <div class="news-item" data-news="15">
+          <button class="news-title-row">
+            <span class="news-tag">资讯</span>
+            <span class="news-title">12月的运营商，安静得有点过分</span>
+            <span class="news-arrow">▾</span>
+          </button>
+          <div class="news-content">
+            <p>12月了，按通信行业的老传统，春促和开门红马上就要打响，往年这个时候早就指标满天飞、鸡飞狗跳。但今年网格那边反常地安静：以前找过来基本是下指标、分任务，这个网点要完成多少户、那个网点要冲多少量，话很直接，压力也直接；现在发的内容变成了哪个网点办了哪笔业务、到期要提醒用户注意后期收费，或者收费上可能有问题。<strong>以前盯着业务量，现在盯着用户感知</strong>，感觉现阶段基本不抓业务，主抓服务体验。</p>
+            <h4>一、网格在主动放弃部分渠道</h4>
+            <p>保大舍小。老实讲，一个大网点顶一批小渠道，小网点干不干，其实无所谓；未来这些网点本身可能就是主动退出的对象。与其花精力维护一堆产出有限的小渠道，不如把资源集中在核心渠道上。网格不再给小网点压任务，某种程度上是在"<strong>放水养鱼</strong>"：能活的活，活不了的自然淘汰。</p>
+            <h4>二、还没到真正发力的时间节点</h4>
+            <p>也可能是今年任务已经圆满收工，或者反正完不成，不如先躺几天，元月份开始再猛力再打。12月冲太猛，数据是好看，但压力也大；要是下月任务量要求同比再增加几个点，以后岂不是更难。不如把弹药留到明年开局，到时候再发力，节奏上更从容。<strong>现在安静，不代表一直安静。</strong></p>
+            <h4>三、运营商的定位变了</h4>
+            <p>现在人们打电话本来就少，发短信更少，社交靠语音和短信的人只会越来越少；流量用的人多，可惜增量不增收，宽带这些传统业务增长也见顶。当用户 ARPU 值提升空间有限，运营商的重心确实在往别处挪——<strong>政企、云、算力、数字化服务</strong>才是新大陆。个人用户那点话费，与其说是不在乎，不如说是想在乎也难，不值得再像以前那样往死里卷；卷来卷去增量没多少，口碑还越卷越差。</p>
+            <h4>四、网格职能的转向</h4>
+            <p>从"下指标分任务"变成"盯服务防投诉"，从"怎么让用户多办业务"变成"怎么让用户少踩坑"。先服务好这些存量用户，这是根基，然后边走边看。</p>
+            <p>这个转向，放在 12 月这个本该最热闹的时间点来看，确实有点意味深长。当然也可能是多想了，说不定元月份一开年，熟悉的配方又全回来了。但至少现在，这种安静，值得记一笔。</p>
+            <p class="news-note">以上为行业观察与个人判断，具体资费、政策与办理规则以运营商官方页面及协议为准。</p>
+          </div>
+        </div>
                 <div class="news-item open" data-news="14">
           <button class="news-title-row">
             <span class="news-tag">避坑</span>
@@ -1373,6 +1434,53 @@
   bindPanel('openPlatform','platformOverlay','platformClose');
   bindPanel('openService','serviceOverlay','serviceClose');
   bindPanel('openNewsAll','newsOverlay','newsClose');
+
+  /* ===== 号卡入口：搜索 + 分类筛选 ===== */
+  (function(){
+    var grid=document.getElementById('entryGrid'); if(!grid) return;
+    var cards=Array.prototype.slice.call(grid.querySelectorAll('a.card'));
+    var total=cards.length;
+    var search=document.getElementById('entrySearch'),
+        chips=document.getElementById('entryChips'),
+        count=document.getElementById('entryCount'),
+        empty=document.getElementById('entryEmpty'),
+        fade=document.getElementById('gridFade'),
+        body=grid.closest('.panel-body');
+    var state={chip:'all',q:''};
+    function match(c){
+      if(state.chip==='hot'){ if(!c.classList.contains('card-hot')) return false; }
+      else if(state.chip!=='all'){ if(c.getAttribute('data-cat')!==state.chip) return false; }
+      if(state.q){ var n=c.querySelector('.card-name').textContent.toLowerCase(); if(n.indexOf(state.q)<0) return false; }
+      return true;
+    }
+    function updFade(){
+      if(!fade||!body) return;
+      fade.classList.toggle('hide', body.scrollTop+body.clientHeight>=body.scrollHeight-12);
+    }
+    function render(){
+      var n=0;
+      cards.forEach(function(c){ var ok=match(c); c.style.display=ok?'':'none'; if(ok) n++; });
+      if(empty) empty.classList.toggle('show',n===0);
+      if(count) count.innerHTML=(state.chip==='all'&&!state.q)
+        ? '共 <b>'+total+'</b> 家' : '已显示 <b>'+n+'</b> / '+total;
+      updFade();
+    }
+    if(search) search.addEventListener('input',function(){ state.q=search.value.trim().toLowerCase(); render(); });
+    if(chips) chips.addEventListener('click',function(e){
+      var btn=e.target.closest('.chip'); if(!btn) return;
+      state.chip=btn.getAttribute('data-chip');
+      chips.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('active',x===btn); });
+      render();
+    });
+    if(body) body.addEventListener('scroll',updFade);
+    var overlay=document.getElementById('platformOverlay');
+    if(overlay){
+      var obs=new MutationObserver(function(){ if(overlay.classList.contains('open')){ setTimeout(updFade,80); } });
+      obs.observe(overlay,{attributes:true,attributeFilter:['class']});
+    }
+    render();
+    setTimeout(updFade,80);
+  })();
 
 
   /* Esc 关闭最上层浮层 */
