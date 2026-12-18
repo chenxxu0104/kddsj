@@ -208,7 +208,7 @@
   }
   .qr-label{font-size:14.5px;font-weight:600;color:var(--ink)}
   .qr-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px}
-  footer{border-top:1px solid var(--card-line);padding:28px 0 36px;text-align:center}
+  footer{border-top:1px solid var(--card-line);padding:28px 0 68px;text-align:center}
   footer .brand{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;letter-spacing:.14em}
   footer .brand span{color:var(--brand)}
   footer p{color:var(--ink-3);font-size:13px;margin-top:8px}
@@ -252,6 +252,31 @@
   .bgm-btn.playing{opacity:1;border-color:var(--brand)}
   .bgm-btn.playing svg{animation:bgmspin 5s linear infinite}
   @keyframes bgmspin{to{transform:rotate(360deg)}}
+  .bgm-lyric-btn{width:38px;height:38px;opacity:.62;font-size:12.5px;font-weight:700;letter-spacing:.02em;font-family:inherit}
+  .bgm-lyric-btn.active{opacity:1;border-color:rgba(18,89,217,.55);color:var(--brand);background:var(--brand-soft)}
+  .lyric-bar{
+    position:fixed;left:50%;bottom:18px;transform:translate(-50%,10px);
+    z-index:64;max-width:calc(100vw - 480px);
+    padding:4px 10px;
+    background:none;border:0;box-shadow:none;border-radius:0;
+    color:rgba(17,46,110,.30);
+    font-family:"Noto Serif SC",serif;font-weight:600;
+    font-size:15px;line-height:1.55;letter-spacing:.08em;text-align:center;
+    text-shadow:0 0 14px rgba(255,255,255,.92),0 0 5px rgba(255,255,255,.98),0 0 2px rgba(255,255,255,.9);
+    white-space:nowrap;overflow:hidden;
+    opacity:0;pointer-events:none;
+    transition:opacity .4s,transform .4s;
+  }
+  .lyric-bar::before{
+    content:"";position:absolute;left:-26px;right:-26px;top:-14px;bottom:-14px;z-index:-1;
+    border-radius:999px;pointer-events:none;
+    background:radial-gradient(58% 100% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 78%);
+    opacity:.07;filter:blur(5px);
+  }
+  .lyric-bar.on{opacity:1;transform:translate(-50%,0)}
+  .lyric-bar span{display:inline-block}
+  .lyric-bar.swap span{animation:lyricIn .45s cubic-bezier(.22,.7,.3,1)}
+  @keyframes lyricIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .to-top{
     position:fixed;right:16px;bottom:72px;z-index:60;
     width:42px;height:42px;border-radius:50%;background:#fff;
@@ -526,10 +551,15 @@
   @media (max-width:680px){
     .bgm-wrap{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
     .bgm-title{display:none}
-    .bgm-next-btn{display:none}
     .bgm-btn{width:42px;height:42px;box-shadow:0 6px 18px rgba(18,89,217,.18)}
-    .to-top{bottom:64px;right:12px;width:38px;height:38px}
-    footer{padding-bottom:76px}
+    .bgm-lyric-btn{width:42px;height:42px;font-size:13px}
+    .to-top{bottom:112px;right:12px;width:38px;height:38px}
+    .lyric-bar{
+      bottom:calc(64px + env(safe-area-inset-bottom));max-width:92vw;
+      padding:7px 16px;font-size:13.5px;border-radius:14px;letter-spacing:.03em;
+    }
+    .lyric-bar.on{transform:translate(-50%,0)}
+    footer{padding-bottom:132px}
   }
   .footer-logo{display:block;margin:0 auto 4px;width:clamp(136px,16vw,168px);height:auto}
   @media (min-width:681px){
@@ -1129,6 +1159,7 @@
     <div class="footer-actions">
       <a class="footer-kf" href="https://work.weixin.qq.com/kfid/kfc6fff05dc0082e1c6" target="_blank" rel="noopener">联系客服咨询</a>
       <button id="shareBtn" class="footer-kf footer-share">分享给好友</button>
+      <a class="footer-kf footer-share" href="https://qishui.douyin.com/s/i42nTeku/" target="_blank" rel="noopener">去汽水听</a>
     </div>
     <p class="friend-links">
       <button id="lifeGuideBtn" class="friend-link-btn">高性价比人生指南</button>
@@ -1146,10 +1177,13 @@
   <button id="bgm-next" class="bgm-btn bgm-next-btn" title="切歌" aria-label="切歌">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
   </button>
+  <button id="bgm-lyric" class="bgm-btn bgm-lyric-btn" title="查看歌词" aria-label="查看歌词">词</button>
   <button id="bgm-toggle" class="bgm-btn" title="播放背景音乐" aria-label="播放背景音乐">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
   </button>
 </div>
+
+<div class="lyric-bar" id="lyricBar"><span id="lyricBarText"></span></div>
 
 <div class="panel-overlay" id="contactOverlay" role="dialog" aria-modal="true">
   <div class="panel-overlay-box">
@@ -1271,10 +1305,10 @@
       bgmNext=document.getElementById('bgm-next'),
       bgmTitle=document.getElementById('bgmTitle');
   var bgmList=[
-    {name:'补天',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OEULbRJPXox93wxlmFqcuXnwnXe'},
-    {name:'别瞎问别瞎猜',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XKhhbAIlDo8ePAxJXUFcENJinUh'},
-    {name:'慌啥子嘛',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BltVbIAkSoQRVDxY4yBcv4wvnPg'},
-    {name:'双向的信任',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XJIYbdlAjo6N31xaGrOcLsgvnmh'}
+    {name:'补天',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YVESbEFDIoUwNkxjTidcTeD0nDe',soda:'https://qishui.douyin.com/s/i42nTeku/'},
+    {name:'别瞎问别瞎猜',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D1sCb38AIoI3KdxLtQocCRrxnGh',soda:'https://qishui.douyin.com/s/i42WYbGK/'},
+    {name:'慌啥子嘛',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XPSRbPNRJoFzl8xLGKicoTlqnQf',soda:'https://qishui.douyin.com/s/i42n79dv/'},
+    {name:'双向的信任',url:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BSE6bGKWhoe7rNxj33QczVoAnAf',soda:'https://qishui.douyin.com/s/i42WFNrS/'}
   ];
   var bgmIdx=0;
   function markPlaying(){
@@ -1287,9 +1321,232 @@
     bgmIdx=(i+bgmList.length)%bgmList.length;
     bgm.src=bgmList[bgmIdx].url;
     if(bgmTitle) bgmTitle.textContent=bgmList[bgmIdx].name;
+    lyricLast=-1; syncLyric(true);
     var p=bgm.play();
     if(p&&p.then) p.then(markPlaying).catch(function(){});
   }
+
+  /* ===== 歌词：歌名 -> [{t:开始秒, text:'一句词'}]，留空则该首显示整理中 ===== */
+  var lyrics={
+    "补天":[
+      {t:0.0,text:"作曲：aXu."},
+      {t:5.92,text:"作词：aXu."},
+      {t:11.85,text:"直播间的话术 换了一茬又一茬"},
+      {t:14.31,text:"19元300G 喊到嗓子哑"},
+      {t:16.61,text:"省代 次级 末端骑手 层层抽佣金"},
+      {t:18.57,text:"运营商掏出两百亿 请别人打自己的价"},
+      {t:21.45,text:"用户翻了一倍 收入往下滑"},
+      {t:23.21,text:"流量涨了七成七 账单没多一个零头"},
+      {t:25.97,text:"增量不增收 五个字压了三年"},
+      {t:28.33,text:"ARPU掉一块 一年少收一百二十亿"},
+      {t:31.05,text:"八月一日之前 人人都在抢末班车"},
+      {t:33.45,text:"下个月就全下架了 群里喊得急"},
+      {t:35.85,text:"有人连夜下单 有人开卡失败"},
+      {t:38.21,text:"经销商说 申请太晚 来不及"},
+      {t:40.33,text:"七月二十号 工信部说了句遏制非理性竞争"},
+      {t:43.33,text:"十一天后 三家同时关门 口径整齐得像排练过"},
+      {t:46.61,text:"电商 直播间 小程序 一夜清空"},
+      {t:48.48,text:"只剩官方App 冷冷清清 等你实名认证"},
+      {t:52.33,text:"这次狼来了不再是童话"},
+      {t:57.13,text:"这次不再是最后一舞"},
+      {t:61.65,text:"倘若天是在八月一日崩塌"},
+      {t:65.85,text:"下月又将何去何从"},
+      {t:70.93,text:"神话里有女娲补天"},
+      {t:73.33,text:"现实之中 我们该如何应对"},
+      {t:75.77,text:"炼不出五色石 补不上那个缺口"},
+      {t:78.45,text:"只能攥紧手里 那张还没到期的卡"},
+      {t:81.17,text:"一月一日 套餐又瘦了一圈"},
+      {t:83.25,text:"通用流量封顶八十G 百G自由成了旧梦"},
+      {t:86.25,text:"月租从十九起步 跳到三十九 五十九"},
+      {t:88.68,text:"老用户看着新价目表 算不清这笔账"},
+      {t:91.21,text:"有人说 这是反内卷 是止损"},
+      {t:93.17,text:"有人说 这是把羊毛收回去 换一副面孔"},
+      {t:95.85,text:"ARPU向下 流量向上 两条线越岔越远"},
+      {t:98.21,text:"运营商说 法宝不灵了 得换条路走"},
+      {t:100.33,text:"这次狼来了不再是童话"},
+      {t:105.13,text:"这次不再是最后一舞"},
+      {t:109.65,text:"倘若天是在八月一日崩塌"},
+      {t:113.85,text:"下月又将何去何从"},
+      {t:118.93,text:"神话里有女娲补天"},
+      {t:121.33,text:"现实之中 我们该如何应对"},
+      {t:123.77,text:"炼不出五色石 补不上那个缺口"},
+      {t:126.45,text:"只能攥紧手里 那张还没到期的卡"},
+      {t:129.13,text:"八月一日 天没真塌"},
+      {t:133.01,text:"只是那些十九块的夜晚 再也回不来了"},
+      {t:138.41,text:"直播间暗了 群解散了 末班车开走了"},
+      {t:141.76,text:"女娲的石头 炼了千年"},
+      {t:143.85,text:"补得了天 补不了运营商亏掉的那三百亿"},
+      {t:148.37,text:"这次狼来了不再是童话"},
+      {t:153.17,text:"这次不再是最后一舞"},
+      {t:157.65,text:"可舞停了 舞台还在"},
+      {t:160.37,text:"只是台上的人 换了一套舞步"},
+      {t:164.13,text:"而我们 站在台下"},
+      {t:165.73,text:"手里攥着那张卡"},
+      {t:167.41,text:"等一个 不知道会不会来的"},
+      {t:180.17,text:"下一支舞"}
+    ],
+    "双向的信任":[
+      {t:0.0,text:"作曲：aXu"},
+      {t:5.99,text:"作词：aXu"},
+      {t:11.98,text:"信任从来都是双向的"},
+      {t:15.06,text:"不是单方面去衡量"},
+      {t:16.86,text:"心存芥蒂就别勉强"},
+      {t:19.91,text:"彼此舒服才最长"},
+      {t:29.27,text:"我做号卡这么久"},
+      {t:31.7,text:"一直讲究双向的信任"},
+      {t:33.98,text:"不只是客户筛选我"},
+      {t:35.95,text:"我同样也在筛选人"},
+      {t:38.66,text:"心里若是不信任"},
+      {t:40.83,text:"真的没必要再往下走"},
+      {t:43.23,text:"带着顾虑用产品"},
+      {t:44.66,text:"你永远都用不踏实"},
+      {t:46.23,text:"负面情绪来回传递"},
+      {t:47.74,text:"最后双方都不痛快"},
+      {t:49.59,text:"何必勉强互相纠缠"},
+      {t:51.1,text:"遇到真心信任我的客户"},
+      {t:53.51,text:"用着顺心我愿意多付出"},
+      {t:55.95,text:"多花心思给专属服务"},
+      {t:58.1,text:"人和人本就是相互的"},
+      {t:60.66,text:"你对我坦诚 我多一份用心"},
+      {t:63.06,text:"你给我信任 我还你真心"},
+      {t:68.94,text:"最后劝还在观望的人"},
+      {t:72.03,text:"别再等 低价内卷时代已结束"},
+      {t:75.39,text:"前几轮竞合结束涨十块"},
+      {t:78.98,text:"大家都习惯等等还会降"},
+      {t:82.14,text:"但这次真的不一样"},
+      {t:84.55,text:"运营商直接不玩了"},
+      {t:86.11,text:"这不是竞合 是整改"},
+      {t:87.78,text:"公告写得再官方"},
+      {t:89.94,text:"说白了就是大幅涨价"},
+      {t:92.03,text:"不是涨十块 是涨四到五倍"},
+      {t:94.47,text:"快要贴近营业厅原价"},
+      {t:97.14,text:"全国政策都会跟进"},
+      {t:99.31,text:"少数地区还能办"},
+      {t:101.42,text:"开卡费已经大几百一张"},
+      {t:104.32,text:"工信部出手全国收紧"},
+      {t:105.94,text:"到时候只能办那种"},
+      {t:108.39,text:"随时局停还要跑当地复机"},
+      {t:115.62,text:"根本没法稳定用"},
+      {t:117.19,text:"早办早锁定 现在上车就是抄底"},
+      {t:125.98,text:"信任从来都是双向的"},
+      {t:128.99,text:"不是单方面去衡量"},
+      {t:130.78,text:"心存芥蒂就别勉强"},
+      {t:133.82,text:"彼此舒服才最长"},
+      {t:137.47,text:"不勉强 不纠缠"},
+      {t:139.87,text:"双向奔赴才有答案"},
+      {t:142.34,text:"别犹豫 快上车"},
+      {t:144.71,text:"现在就是抄底时刻"}
+    ],
+    "慌啥子嘛":[
+      {t:0.0,text:"作曲：aXu"},
+      {t:1.29,text:"作词：aXu"},
+      {t:2.58,text:"哎呀 慌啥呀"},
+      {t:5.07,text:"慌啥子嘛 慢慢来"},
+      {t:7.58,text:"旧卡下了有新卡再上来"},
+      {t:11.62,text:"流量减 月租抬"},
+      {t:14.14,text:"要用的卡早晚得安排"},
+      {t:21.34,text:"别等套餐已不在"},
+      {t:26.02,text:"到时候再着急也难更改"},
+      {t:31.34,text:"风啊轻轻来 合适的卡别再瞎等待"},
+      {t:41.34,text:"有时观望有时猜"},
+      {t:46.02,text:"别等啥都没了才感慨"},
+      {t:51.02,text:"流量总得用 别白白错过好时机"},
+      {t:61.34,text:"慌啥子嘛 慢慢来"},
+      {t:64.78,text:"旧卡下了有新卡再上来"},
+      {t:71.31,text:"流量减 月租抬"},
+      {t:74.78,text:"要用的卡早晚得安排"},
+      {t:81.31,text:"慌啥子嘛 慢慢来"},
+      {t:84.14,text:"选卡要有自己的节拍"},
+      {t:88.5,text:"看好了再安排 别等到无卡可等待"}
+    ],
+    "别瞎问别瞎猜":[
+      {t:0.0,text:"作曲：aXu"},
+      {t:1.05,text:"作词：aXu"},
+      {t:2.11,text:"别瞎问 别瞎猜"},
+      {t:4.47,text:"流量套餐自己算明白"},
+      {t:6.71,text:"别纠结归属 别纠结开卡费"},
+      {t:9.59,text:"算清账本才不会吃亏"},
+      {t:22.19,text:"太多人不懂市场规则啊"},
+      {t:24.59,text:"上来就要我推流量卡"},
+      {t:26.99,text:"不是我们懒得搭话"},
+      {t:28.79,text:"你连套餐优势都看不透"},
+      {t:31.79,text:"总觉得外面还有更好的"},
+      {t:34.19,text:"那你何必来找我推荐"},
+      {t:36.27,text:"纯属白白浪费时间啊"},
+      {t:40.19,text:"还有人张口就要本地归属"},
+      {t:42.59,text:"各地政策根本不一样"},
+      {t:44.99,text:"你当地没有就是没有"},
+      {t:46.86,text:"我只是普通打工人一个"},
+      {t:49.79,text:"难道叫运营商老总下来"},
+      {t:54.59,text:"任由你随便改政策吗"},
+      {t:59.99,text:"别总疑神疑鬼猜来猜去"},
+      {t:62.39,text:"办卡省钱省心的是你自己"},
+      {t:64.79,text:"浙江电信在职我身份属实"},
+      {t:66.91,text:"对接正规第三方渠道"},
+      {t:69.31,text:"你何必费尽脑细胞猜忌"},
+      {t:71.99,text:"收费套餐性价比更高别不信"},
+      {t:74.39,text:"别死盯着免费套餐做对比"},
+      {t:76.79,text:"别只纠结开卡那点小费用"},
+      {t:79.19,text:"静下心好好算一笔账"},
+      {t:83.39,text:"算清楚到底能省多少钱"},
+      {t:88.47,text:"别瞎问 别瞎猜"},
+      {t:90.87,text:"流量套餐自己算明白"},
+      {t:93.11,text:"别纠结归属 别纠结开卡费"},
+      {t:95.95,text:"算清账本才不会吃亏"},
+      {t:107.71,text:"不管长期短期套餐"},
+      {t:112.47,text:"自己简单算一道计算题"},
+      {t:117.31,text:"停止猜忌 理性做选择"}
+    ]
+  };
+  var lyricBar=document.getElementById('lyricBar'),
+      lyricBarText=document.getElementById('lyricBarText'),
+      lyricBtn=document.getElementById('bgm-lyric');
+  var lyricLast=-1,lyricOn=true;
+  function lyricMaxWidth(){
+    var vw=document.documentElement.clientWidth;
+    return vw<=680?Math.min(vw*0.92,540):Math.max(280,vw-480);
+  }
+  function fitLyricBar(){
+    if(!lyricBar||!lyricBarText) return;
+    var isM=document.documentElement.clientWidth<=680;
+    var max=lyricMaxWidth()-2,size=isM?14:15;
+    var pad=(parseFloat(getComputedStyle(lyricBar).paddingLeft)||0)*2;
+    lyricBar.style.fontSize=size+'px';
+    for(var i=0;i<12;i++){
+      if(lyricBarText.getBoundingClientRect().width+pad<=max) break;
+      size-=0.5;
+      if(size<=11.5){size=11.5;break;}
+      lyricBar.style.fontSize=size+'px';
+    }
+  }
+  function setLyricLine(txt){
+    if(!lyricBarText||lyricBarText.textContent===txt) return;
+    lyricBarText.textContent=txt;
+    fitLyricBar();
+    lyricBar.classList.remove('swap');
+    void lyricBar.offsetWidth;
+    lyricBar.classList.add('swap');
+  }
+  function syncLyric(force){
+    if(!lyricBar) return;
+    var ls=lyrics[bgmList[bgmIdx].name];
+    if(!ls||!ls.length){ lyricBar.classList.remove('on'); return; }
+    var t=bgm.currentTime||0,idx=-1;
+    for(var i=0;i<ls.length;i++){ if(t>=ls[i].t-0.2) idx=i; else break; }
+    if(idx===lyricLast&&!force) return;
+    lyricLast=idx;
+    if(idx<0||!lyricOn){ lyricBar.classList.remove('on'); return; }
+    setLyricLine(ls[idx].text);
+    lyricBar.classList.add('on');
+  }
+  function setLyricOn(on){
+    lyricOn=on;
+    if(lyricBtn) lyricBtn.classList.toggle('active',on);
+    if(!on){ if(lyricBar) lyricBar.classList.remove('on'); }
+    else syncLyric(true);
+  }
+  if(lyricBtn) lyricBtn.addEventListener('click',function(){ setLyricOn(!lyricOn); });
+  if(lyricBtn) lyricBtn.classList.add('active');
   if(bgm&&bgmBtn){
     bgmBtn.addEventListener('click',function(){
       if(bgm.paused){
@@ -1312,6 +1569,7 @@
     bgm.addEventListener('ended',function(){ playAt(bgmIdx+1); });
     bgm.addEventListener('play',markPlaying);
     bgm.addEventListener('pause',markPaused);
+    bgm.addEventListener('timeupdate',syncLyric);
 
     /* 自动播放：进入页面即尝试；若被浏览器静音策略拦截，首次任意交互后补播 */
     var kickEvents=['click','touchstart','touchend','pointerdown','keydown','scroll'];
